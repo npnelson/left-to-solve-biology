@@ -1,0 +1,16 @@
+Proof 2/3, continuing #2208. Joining profiles and the entire case k>=6.
+
+New stem p, child stems a,b distinct from each other and p (ignore leaf children). A leaf child makes the bag at v full immediately. Otherwise copy each child's known pairs avoiding its stem to v. Whenever S_a is known at v, the a-child has all shared pairs, so by (ii) its side becomes full. At any point infer ij at v when ai,aj are known both at v and at that child. Likewise for b. Once v is full both children complete by (ii).
+
+For k>=6 impose the extra rule that each child stem avoids the other's blocked colours, meaning the colours of the stems immediately below that other stem. Then a branch may omit just ab if both stems exist, nothing otherwise. Indeed by induction ai (i outside a,b) comes from the b-child since that child's sole possible omission avoids a, and similarly for bi. For i,j outside a,b, infer ij across a, whose child side also has ai,aj. Finally ab is in S_p.
+
+Here is an equitable construction under this extra rule. In each branch of m internal edges let h=m mod k and call the h colours with the larger count high (none at residue 0). Maintain that the stem is high if h>0, and among its blocked colours at most one is low for h=k-2 and none is low for h=k-1. Consequently some low colour is unblocked. Leaves have no stem and residue 0.
+
+Relabel child branches independently. Add their normalised loads and one unit at p, then subtract the minimum. Prescribe each high set and its stem, then assign the other stem to an unblocked position in the required high/low class distinct from its own stem and complete the permutations. Write h1,h2 for child residues.
+
+* Both zero. Use distinct child stems where present and a different parent stem p. Each non-leaf child can avoid blocking the other stem as it has at most two blocks. Only p becomes high.
+* Only h1 positive. Choose p low in that branch. If present put the zero-residue stem b anywhere except p, the first stem and its at most two blocked colours. For h1=k-2 specifically put b high, possible since h1>=4. For h1=k-3 the first stem is already high. At h1=k-1 all counts equalise. The zero branch can always leave the other stem unblocked.
+* Both positive, sum < k. Use disjoint high sets containing the respective stems and p outside both. Each child leaves the other stem unblocked in its low set. Both stems and p become high unless counts equalise.
+* Both positive, sum >= k. Use disjoint low sets, total size L=2k-h1-h2. High sets overlap in k-L colours. If L>=4 put each child stem high in its own branch and low in the other, using an unblocked low there. Choose p among the L singly covered colours distinct from both. The new high count k-L+1 is <=k-3. If L is 2 or 3 put both distinct stems in the overlap, of size >=k-3>=3. Each high set has >=k-2>=4 positions so the sibling can avoid the stem and both blocks. Choose p singly covered. In both cases the new high set is the overlap plus p.
+
+All guarantees persist. It remains to handle k=4,5 without the extra blocking rule.
