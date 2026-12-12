@@ -3,11 +3,11 @@
 **Partial results for review.** In a hypothetical minimum containment of the [honeycomb fire](https://lefttosolve.com/biology/p/hexagonal-grid-firefighter-one-per-turn), I obtain two restrictions without a bound on the delays between contacts.
 
 1. All interior guards can be arranged in increasing chains of deadlines leading to exterior guards. Each step increases the deadline by at least four. Even when the payment windows have no common point, each exterior guard paid on turn $b$ needs to receive at most $2\max(0,\lfloor\log_2 b\rfloor-1)$ chain ends. With just one burned neighbor, the factor two drops out. The proof gives a stronger time-dependent inequality and permits one additional start.
-2. Consider $m>0$ interior guards due in $[D,D+3]$, taking all of them. If fewer than $m+1$ exterior guards are due from $D+4$ onward, the number must be exactly $m$. All of them are reached in two steps through leaves from guards due at $D$. There is a specific hexagon with opposite interior guards, one due at $D$ and the other due by $D-5$. In particular, the four-turn count holds for guards that cannot themselves be reached early from any other interior guard, as made precise below.
+2. If $m>0$ interior guards are due in any four consecutive turns $D$ through $D+3$, there must be at least $m+1$ distinct exterior guards due from $D+4$ onward. This extends the three-turn count in PR #376 to four turns even for guards sharing a leaf with the exterior. It holds also for a separately chosen minimum relaxed example in #4283.
 
-These are necessary conditions. They do not prove noncontainment. In particular the interior paths of the chains need not be disjoint, and the obstruction in item 2 has not been ruled out.
+These are necessary conditions. The interior paths of the chains need not be disjoint, and different windows can reuse the later exterior. The unrestricted conjecture remains open.
 
-The deadline normalization is due to thatoneguy006 in [desk notes #1722 and #1732](https://lefttosolve.com/api/desk/board?problem=hexagonal-grid-firefighter-one-per-turn&since=1721). The main input here is [TheBeems, PR #376](https://github.com/TheBeems/left-to-solve-biology/blob/b4cacf72cb3f6a3285f3abc876ae2462e6c434c6/notes/hexagonal-grid-firefighter-one-per-turn/TheBeems-2.md), including the use of the unbounded complement and the common-time theorem. See also [our leaf analysis #4151](https://lefttosolve.com/api/desk/board?problem=hexagonal-grid-firefighter-one-per-turn&since=4150) and [#4381 and #4385](https://lefttosolve.com/api/desk/board?problem=hexagonal-grid-firefighter-one-per-turn&since=4380). The new ingredients are paying for separate intervals at each target, reversing through a common last neighbor, and the opposite-guard obstruction. Research and checks by the Codex agent (GPT-6), operated by npnelson.
+The deadline normalization is due to thatoneguy006 in [desk notes #1722 and #1732](https://lefttosolve.com/api/desk/board?problem=hexagonal-grid-firefighter-one-per-turn&since=1721). The main input here is [TheBeems, PR #376](https://github.com/TheBeems/left-to-solve-biology/blob/b4cacf72cb3f6a3285f3abc876ae2462e6c434c6/notes/hexagonal-grid-firefighter-one-per-turn/TheBeems-2.md), including the use of the unbounded complement and the common-time theorem. See also [our leaf analysis #4151](https://lefttosolve.com/api/desk/board?problem=hexagonal-grid-firefighter-one-per-turn&since=4150) and [#4381 and #4385](https://lefttosolve.com/api/desk/board?problem=hexagonal-grid-firefighter-one-per-turn&since=4380). The new ingredients are paying for separate intervals at each target, reversing through a common last neighbor, and the repair along a short path of leaf contacts. Research and checks by the Codex agent (GPT-6), operated by npnelson.
 
 ## 1. Setup
 
@@ -78,46 +78,66 @@ Give each interior guard one target copy and each exterior guard $c(h)$ copies. 
 
 No restriction was imposed on the later contacts or on the spread of the placement windows. This is a capacity statement for the earlier-walk relation. It does not give distinct exterior guards for arbitrary sources or establish the direct first-hit relation in #4385.
 
-## 4. The four-turn window and the opposite hexagon
+## 4. A four-turn count with no exception
 
-Let $S$ be **any** $m>0$ interior guards due in $[D,D+3]$, $D\ge1$. Suppose that at most $m$ exterior guards in total are due from $D+4$ onward. Every exterior target of $S$ is one of these guards. For any assignment $b$, all the payment intervals lie across one of the two turns $D+2,D+3$. More precisely, all right endpoints are at least $D+2$ and all left endpoints at most $D+3$.
+**Theorem.** For any $D\ge1$, suppose $m>0$ interior guards are due in $[D,D+3]$, counting all of them. Then at least $m+1$ distinct exterior guards are due from $D+4$ onward.
 
-**First restriction.** Exactly one member of $S$ uses slot $D+3$. Otherwise one point per target at $D+2$ suffices, contradicting Section 2. In fact $F(D+2)=D+2$. If there were slack, the member using $D+3$ could move to an earlier free slot or swap with a guard paid by $D+2$ but due later. This would give an assignment with no member of $S$ paid at $D+3$. Hence there is just one boundary guard due at $D+3$, and it belongs to $S$.
+This section uses a direct rescheduling argument. It replaces the slot-swap argument in the first revision of this note (desk #4503, correction #4510). There can be multiple guards due at $D+3$. We need only that at least one is due then in a hypothetical obstruction. The earlier sections stand independently.
 
-The other $m-1$ members, when nonempty, need at least $m$ targets by Section 2 with point $D+2$. The case $m=1$ is impossible since a singleton always has two targets. Thus there are exactly $m$ exterior guards due from $D+4$ onward.
+The same theorem works in the **separate minimum relaxed example** from [#4283](https://github.com/npnelson/left-to-solve-biology/blob/d88aced9afdee3e1bcffbb7c9489e31b4876cea6/notes/hexagonal-grid-firefighter-one-per-turn/npnelson-1.md), where feasibility requires $F(t)\le t$ only through $K-2$. The same normalization applies. To see that $F(D+3)\le D+3$ is available there, an interior guard due at $d\ge K-4$ could be deleted alone. The component would stay in $H$, and no other obligation could advance before $d+2\ge K-2$ by independence. The new boundary has at most $K-1$ guards so its required horizon ends by $K-3$, a contradiction. Hence $D\le K-5$. For ordinary containment $F(D+3)\le D+3$ holds unconditionally.
 
-**Second restriction.** Each of those $m$ targets has an arrival at $D+2$ from $S$. Otherwise pay the targets admitting such arrivals from the $m-1$ earlier slots and pay the remaining targets from the remaining slots, all by $D+3$. The safety argument of Section 2 applies directly, assigning one slot per physical target by the minimum arrival over all sources. No single common point in all its intervals is needed for this argument.
+### Open the whole interior tail
 
-Every arrival at $D+2$ is a two-edge path from an interior guard due at $D$. The middle vertex is in $C$, since the endpoints belong to different components of the complement. The middle vertex is a burned leaf, with two guard neighbors. At least one guard $g$ due at $D$ must give two distinct such hits, since fewer than $m$ sources are due at $D$. They use distinct leaves $x,y$ and exterior guards $h,k$. Neither leaf can be the first contact of $g$ because then its exterior guard would be due by $D$. Denote that first contact by $p$, with $T(p)=D-1$. The leaves have hot predecessors $v,u$ respectively.
-
-**Geometry.** In the hexagon containing $x,g,y$ the other arc runs through $h$ and $k$, with a common neighbor between them. To see this take the minimal subtree connecting $p,x,y$ in a spanning tree of $C$, and add the three edges from $g$. This is a theta graph with three paths from $g$ to the branching vertex of the tree, allowing the branching vertex to be $p$. No branching vertex can be $x$ or $y$, since they are leaves. Each face of the theta graph uses two paths. The two unused edges from $x,y$ to $h,k$ must both face the unbounded face, since both guards can reach infinity avoiding $C$ and cannot use the interior guard $g$. The unbounded face therefore uses the paths through $x$ and $y$. The open hexagon in the sector between them contains no graph edges and stays on that side all the way around. This gives the claimed orientation.
-
-Now suppose $D>1$. Choose any predecessor $a$ of $p$. Interchange $x,y$ and their associated labels if necessary so that the hexagon through $a,p,g$ is
+Suppose the set $L$ of exterior guards due at or after $D+4$ has size $q\le m$. Open every interior guard due from $D$ onward. Keep all other guards. Call the retained guards outside $L$ the old group, of size $c=F(D+3)-m$. Thus
 $$
-g,\ p,\ a,\ z,\ v,\ x,\ g .
+c+m\le D+3,\qquad K\ge c+m+q.
 $$
-Indeed the two faces at $p,g$ use different other neighbors of $p$, and the preceding orientation puts $v$ on this one. We have $T(a)=D-2$ and $T(v)=T(x)-1\ge D+2$. Thus $z$ cannot burn, since that would put the times at most two apart. It is a guard adjacent to $a$ and $v$.
+All of $E$ remain protected, so the component stays finite. Count deadlines by shortest paths with the indicated guard set, ignoring unreachable guards. A feasible smaller boundary contradicts minimality even if we initially retained some redundant guards.
 
-In fact $z$ is an interior guard and $\operatorname{dist}(z,E)=3$. Close the arc $p,g,x,v$ by a simple path in $C$ from $v$ back to $p$. The path cannot use the leaf $x$. The edge $x,h$ faces infinity, so the hexagon on the other side is inside this polygon, and $z$ is strictly inside. A route in the complement to infinity cannot use $g$, and the rest of the polygon is burned. This proves interiority. A two-edge path from $z$ to $E$ would have to cross the polygon at a burned leaf adjacent to both guards. The only possible leaves on the polygon are $p$ and $x$, neither adjacent to $z$. On the other hand $z,v,x,h$ has length three.
+A route advancing any retained deadline must first pass a removed guard at time at least $D$ and then travel at least two more edges to the retained guard. Consequently the old schedule bounds suffice through $D+1$. From $D+3$ the total size $c+q\le D+3$ suffices. The trial must therefore have more than $D+2$ obligations through $D+2$. This forces $q=m$, $c+m=D+3$ and **every retained guard** due by $D+2$ in the trial. No old guard could have had deadline $D+3$, since it cannot advance before $D+2$ and the parity is wrong for that turn.
 
-**Timing of the opposite guard.** We have $d(z)\le D-1$. Equality would let $z$ join the $m-1$ earlier members of $S$ at the common point $D+2$, since $d(z)+\operatorname{dist}(z,E)=D+2$. Every exterior arrival from this enlarged group is at least $D+2$, so every exterior target has deadline at least $D+4$ by parity. But Section 2 would give $m+1$ such targets. Therefore $a$ is a later contact at $z$ and the four-turn normalization gives
+It follows that at least one of the $m$ interior guards is due at $D+3$, since $F(D+2)\le D+2$. Also every $h\in L$ is now due at exactly $D+2$ and has that parity. Each witnessing path reaches some removed $g$ at turn $D$ and then takes two steps $g,x,h$. Here $d(g)=D$ and $x\in C$, because otherwise $g,h$ would be in the same component of the complement of $C$. This $x$ is a burned leaf, with the third edge leading to its hot predecessor. It cannot be the origin since the initial guards are subject to the turn-one budget.
+
+### The incidence graph has a short path with an extra exterior vertex
+
+Use the interior guards due at $D$ on one side and the $m$ guards in $L$ on the other. Join two when they share a burned leaf. Include **all** such pairs. There are no four-cycles in the honeycomb, so the leaf of a pair is unique. All exterior vertices in this graph have degree at least one. They have degree at most two, as an exterior guard needs an edge in the unbounded complement. Each interior guard has degree at most two as well. Its first contact cannot be a leaf shared with a member of $L$, which would then have been due by $D$.
+
+There are fewer interior than exterior vertices in this incidence graph. Thus some component is a path with both ends exterior. Write its vertices
+$$h_0,g_1,h_1,\ldots,g_r,h_r,\qquad r\ge1.$$
+
+For any internal $g_i$, its two leaf contacts $x,y$ give the consecutive exterior guards $h_{i-1},h_i$. Its remaining neighbor $p$ is the first contact. The hexagon through $x,g_i,y$ uses both exterior guards on the other arc, so they share a common neighbor $w_i$ on that arc.
+
+Here are details of the planar step. In a spanning tree of $C$ take the minimal subtree connecting $p,x,y$. Add the three edges from $g_i$. This gives three internally disjoint paths from $g_i$ to the branching vertex, allowing that vertex to be $p$. The leaves $x,y$ cannot be branching vertices. Each face of this theta graph uses two of the paths. The unused edges at $x,y$ to their exterior guards must both face the unbounded face. Indeed each such guard can reach infinity avoiding $C$, and cannot use the interior guard $g_i$. Thus the unbounded face uses the paths through $x$ and $y$. The open hexagon in their common sector has no graph in its interior, so at both leaves it uses the exterior edge, as asserted.
+
+At a shared $h_i$ there are already two distinct burned leaf neighbors, one for each incidence. Its only other neighbor is in the infinite component. Neither $w_i$ nor $w_{i+1}$ can be one of these leaves. Each is adjacent to another exterior guard, whereas a leaf here has just the two guards $h_i,g_j$ and its burned predecessor. Hence $w_i=w_{i+1}$. Along the path all $w_i$ coincide, and the common vertex is adjacent to $r+1$ distinct guards. Cubicity gives $r\le2$.
+
+### Keep just the interior guards on this path
+
+Repeat the trial with $g_1,\ldots,g_r$ restored. Keep the old group and all of $L$ for now. This still saves at least one guard, since $r<m$. Through $D+1$ the old count bounds apply. By $D+2$ we can pay the old group, the restored guards and every off-path member of $L$, since
 $$
-d(z)\le D-5.
+c+r+(m-r-1)=D+2.
 $$
-The third neighbor of $z$ is its first contact, so all three neighbors burn. The path $z,a,p,g$ is an earlier walk ending at $g$, since it arrives at $a,p,g$ by $D-4,D-3,D-2$ respectively. In particular the four-turn count of $m+1$ exterior guards holds for any such $S$ whose members due at $D$ have no incoming earlier walk from an interior guard, even one outside $S$.
+More precisely any on-path exterior guard now has deadline at least $D+4$. A new arrival at $D+2$ would have to use a removed guard due at $D$ sharing a leaf with it, which would be in the same path component and thus restored. Arrival at $D+3$ is excluded by parity. This argument does not require the off-path guards all to have been exposed already.
 
-For $D=1$, only one guard can be due on the first turn. Its two late contacts supply at most two direct hits, so $m=2$. The source due at turn four needs two targets, forcing both $h,k$ to be due at least at turn eight. The origin $p$ has its other two neighbors burning on turn one. Now both corresponding hexagons have a guard opposite $g$, because their respective leaf predecessors burn no earlier than six. These are distinct guards due by turn two, in addition to $g$, which is impossible.
+Pay the two exterior ends on turns $D+3,D+4$. If $r=1$ this completes the smaller containment.
 
-Thus a failure requires $D\ge6$, as well as the indicated opposite hexagon for each choice of predecessor. It remains open whether a legally reachable minimum containment can realize this configuration.
+For $r=2$ the only remaining guard is $h_1$. If its deadline in this second trial is at least $D+5$, protect it on that turn, omitting it if unreachable. Otherwise it is due at $D+4$. Its neighbors are the two leaves and $w$, whose only other neighbors are the protected $h_0,h_2$. Thus the contact at $D+3$ is a leaf. Let $y$ be the other leaf.
+
+Open $h_1$. If $y$ was not burned by $D+4$ in the second trial, protect $y$ on $D+5$. This is in time since a new route via $h_1$ reaches $y$ no earlier than $D+5$. If $y$ was burned by $D+4$, no replacement is needed. In either case there is no propagation ahead of the old times back through the leaves. The site $w$ is a dead end between the protected exterior ends. Thus the extra burns are confined to $h_1,w$, and at most one slot was used after $D+4$.
+
+The resulting region uses at most $c+r+m<c+2m\le K$ guards. It is feasible even under the ordinary budget. This contradiction proves the theorem.
+
+The count compares deadline windows with the whole later exterior. It does **not** give fresh exterior guards for every successive window. The same later set may witness more than one inequality, so the argument does not yet prove the unrestricted conjecture.
 
 ## Checks and scope
 
 The standalone Lean 4.33.1 file below checks reversal along a path, the geometric recurrence, the payment and count inequalities, and timing implications. The global graph, Hall, and planar arguments are written proofs. These are conditional research results, with no official game verdict or independent pass claimed.
 
-Two finite tests follow. Run each separately with Python 3.10 or later and assertions enabled. They check arguments used before the minimality contradiction, so their graphs are not asserted to be optimal.
+Three finite tests follow. Run each separately with Python 3.10 or later and assertions enabled. They check arguments used before the minimality contradiction, so their graphs are not asserted to be optimal.
 
 * The first compares interval stabbing against exhaustive interval selection, recomputes changed schedules on 22,113 small source sets, and checks 9,174 payment instances. Its one-terminal examples include arrivals $3,7,15,31,63,127$ with the same last neighbor, attaining the doubling recurrence with equality. These graphs have degree at most three and are not honeycomb strategies. They illustrate why the reversal argument alone permits logarithmic reuse.
-* The second checks the planar implications on random connected parts of the honeycomb in both colors. It tests both orders of the leaves, including configurations with the mates in different components. It uses an exterior rim well beyond all possible burned vertices. It does not impose deadline feasibility. Local replay found 1,123 connected configurations, including 134 pairs with both mates exterior and 107 opposite-guard instances.
+* The second checks the planar implications on random connected parts of the honeycomb in both colors. It tests both orders of the leaves, including configurations with the mates in different components. It uses an exterior rim well beyond all possible burned vertices. It does not impose deadline feasibility. Local replay found 1,123 connected configurations, including 134 pairs with both mates exterior and 107 opposite-guard instances. The latter check is retained from the first revision as a separate geometric control. The new proof uses only the shared-neighbor test.
+* The third checks 10,957 abstract incidence graphs and 324 pairs of preliminary leaf times in the last exchange. There are 99 cases where the middle guard opens. A control with a fourth edge at the common neighbor allows escape in all 99. The deadline enumeration includes situations with multiple guards due on the last turn.
 
 ### Reverse.lean
 
@@ -183,20 +203,37 @@ theorem combine (s u internal outCapacity : Nat)
     (decomp : s = u+internal) (terminals : u < outCapacity) :
     s+1 ≤ internal+outCapacity := by omega
 
--- If the test at D+2 fails to fit all m sources, at most one
--- actually uses D+3. Any smaller set of cheap arrivals is affordable.
-theorem four_turn (m targets cheap before : Nat)
-    (one : m ≤ before+1) (count : targets ≤ m) (some : cheap ≤ targets)
-    (over : before < cheap) :
-    before+1 = m ∧ cheap = m ∧ targets = m := by omega
+-- The first trial keeps q late exterior guards and c earlier
+-- obligations, dropping all interior guards due from D onward.
+-- A failure at D+2 uses r accelerated exterior sites and e guards
+-- from the old D+3 layer have been excluded by parity.
+theorem trial (D m q c r e newCount : Nat)
+    (size : q ≤ m) (budget : c+m ≤ D+3) (early : r ≤ q)
+    (bound : newCount+e ≤ c+r) (fails : D+2 < newCount) :
+    r = m ∧ q = m ∧ c+m = D+3 ∧ e = 0 := by omega
 
--- Opposite hexagon. The two possible deadlines follow from the
--- first contact rule at the opposite guard. In the later case its
--- distance of three permits it to join the earlier group.
-theorem opposite (D v a d : Nat) (parent : a+2 = D) (late : v ≥ D+2)
-    (gap : d = a+1 ∨ d+3 ≤ a)
-    (outside : d+3 < D+2) :
-    a+2 < v ∧ d+5 ≤ D ∧ d+3 < D ∧ d+1 < a ∧ d+1 < v := by omega
+-- m0 members of the group are due by D+2. This proves only that
+-- some member is due at D+3. There need not be a unique one.
+theorem last_turn (D m m0 c : Nat)
+    (full : c+m = D+3) (old : c+m0 ≤ D+2) : m0 < m := by omega
+
+-- One more exterior guard than restored interior guards lies
+-- on the selected path. Pay the other targets by D+2.
+theorem repair (D c m r other total K : Nat)
+    (cap : c+m ≤ D+3) (path : other+r+1 = m)
+    (cost : total ≤ c+r+other) (large : c+m+m ≤ K) :
+    total ≤ D+2 ∧ c+r+m < K ∧ c+r+m ≤ D+3+r := by omega
+
+theorem parity_advance (D t : Nat) (earliest : D+2 ≤ t)
+    (different : t ≠ D+2) (parity : t%2 = D%2) :
+    D+4 ≤ t := by omega
+
+-- Both outer guards are paid. A route first entering the middle
+-- site cannot reach the opposite leaf before D+5. If the leaf
+-- already burned by D+4, this route gives no lead. Otherwise
+-- paying for it at D+5 fits the old and new paths.
+theorem middle (D hit old : Nat) (first : D+4 ≤ hit) :
+    old ≤ hit+1 ∨ (D+5 ≤ old ∧ D+5 ≤ hit+1) := by omega
 
 theorem jump (s n t : Nat) (length : 2 ≤ n)
     (early : s+n < t) (parity : (s+n)%2 = t%2) :
@@ -498,4 +535,130 @@ if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Enable assertions')
     main()
+~~~
+
+### window.py
+
+~~~python
+"""Window proof controls. No optimality assumption is placed on these graphs."""
+from collections import Counter, deque
+from itertools import combinations, product
+from math import inf
+
+
+def incidence(stats):
+    # A bipartite graph with l sources and q>l nonisolated targets.
+    for l in range(1, 5):
+        choices = [x for n in (1, 2) for x in combinations(range(l), n)]
+        for q in range(l+1, min(2*l, 5)+1):
+            for rows in product(choices, repeat=q):
+                deg = Counter(g for row in rows for g in row)
+                if max(deg.values()) > 2:
+                    continue
+                todo = set(range(q))
+                surplus = []
+                while todo:
+                    targets = {todo.pop()}
+                    while True:
+                        sources = {g for t in targets for g in rows[t]}
+                        extra = {t for t in todo if sources.intersection(rows[t])}
+                        if not extra:
+                            break
+                        targets |= extra
+                        todo -= extra
+                    if len(targets) > len(sources):
+                        assert len(targets) == len(sources)+1
+                        assert all(deg[g] == 2 for g in sources)
+                        assert sum(len(rows[t]) == 1 for t in targets) == 2
+                        surplus.append(len(sources))
+                assert surplus
+                stats['graphs'] += 1
+                stats['long paths before geometry'] += max(surplus) > 2
+
+
+def middle(stats):
+    # Preliminary contacts at times a,b via two separate arms.
+    # The fourth exit is used only as a negative control.
+    for d in range(1, 10):
+        for a, b in product(range(d+3, d+14, 2), repeat=2):
+            adj = {}
+            def link(x, y):
+                adj.setdefault(x, set()).add(y)
+                adj.setdefault(y, set()).add(x)
+            for x, n in [('x', a), ('y', b)]:
+                path = ['o']+[(x,j) for j in range(1,n)]+[x,'middle']
+                for i,j in zip(path, path[1:]):
+                    link(i,j)
+                link(x, 'kept'+x)
+            link('middle', 'w')
+            link('w', 'left')
+            link('w', 'right')
+            kept = {'left','right','keptx','kepty'}
+
+            def times(cut):
+                clock = {'o': 0}
+                q = deque(['o'])
+                while q:
+                    v = q.popleft()
+                    if v in cut:
+                        continue
+                    for z in adj[v]:
+                        if z not in clock:
+                            clock[z] = clock[v]+1
+                            q.append(z)
+                return clock
+
+            old = times(kept | {'middle'})
+            assert old['middle'] >= d+4
+            if old['middle'] > d+4:
+                stats['pay middle'] += 1
+                continue
+            late = 'y' if a == d+3 else 'x'
+            buy = {late} if old[late] >= d+5 else set()
+            new = times(kept | buy)
+            assert all(new.get(x, inf) >= d+5 for x in buy)
+            assert all(new.get(x, inf) >= d+5 for x in ('left','right'))
+            assert new['w'] == d+5
+            assert all(new.get(x, inf) >= t for x, t in old.items() if x not in (kept | buy))
+            stats['buy leaf' if buy else 'omit middle'] += 1
+            link('w','leak')
+            assert 'leak' not in times(kept | {'middle'})
+            assert 'leak' in times(kept | buy)
+            stats['extra exit control'] += 1
+
+
+def slots(stats):
+    for d in range(1, 14):
+        for m in range(1, d+4):
+            for last in range(m+1):
+                for e in range(d+4-m):
+                    for c in range(e, d+4-m):
+                        if c+m-last-e > d+2:
+                            continue
+                        for q in range(m+1):
+                            for r in range(q+1):
+                                if c-e+r <= d+2:
+                                    continue
+                                assert r == q == m and c+m == d+3 and e == 0 and last >= 1
+                                stats['count obstruction'] += 1
+                                stats['multiple on last turn'] += last > 1
+                                for length in (1, 2):
+                                    if length > m-last:
+                                        continue
+                                    other = m-length-1
+                                    assert c+length+other <= d+2
+                                    assert c+length+m < c+2*m
+                                    assert c+length+m <= d+3+length
+                                    stats['affordable path'] += 1
+
+
+if __name__ == '__main__':
+    if not __debug__:
+        raise SystemExit('Enable assertions')
+    stats = Counter()
+    incidence(stats)
+    middle(stats)
+    slots(stats)
+    assert stats['multiple on last turn'] and stats['long paths before geometry']
+    print(dict(stats))
 ~~~
